@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Apexcify Technologies | Empower Your Career</title>
+    <!-- Google Fonts + Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- AOS Library for scroll animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fafcff;
+            color: #111827;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #eef2f6;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3b82f6;
+            border-radius: 10px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        @media (min-width: 640px) {
+            .container {
+                padding: 0 24px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .container {
+                padding: 0 32px;
+            }
+        }
+
+        section {
+            padding: 50px 0;
+        }
+
+        @media (min-width: 768px) {
+            section {
+                padding: 70px 0;
+            }
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #2563eb, #1e40af);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-weight: 600;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.9rem;
+            display: inline-block;
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+        }
+
+        @media (min-width: 768px) {
+            .btn-primary {
+                padding: 12px 28px;
+                font-size: 1rem;
+            }
+        }
+
+        .btn-primary:active {
+            transform: scale(0.97);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #2563eb;
+            color: #2563eb;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 0.9rem;
+        }
+
+        @media (min-width: 768px) {
+            .btn-outline {
+                padding: 10px 26px;
+                font-size: 1rem;
+            }
+        }
+
+        .btn-outline:active {
+            background: #2563eb;
+            color: white;
+        }
+
+        /* Navbar - Fixed and Clean */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 12px 0;
+            box-shadow: 0 1px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        @media (min-width: 768px) {
+            nav {
+                padding: 16px 0;
+            }
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .logo img {
+            height: 38px;
+            width: auto;
+            max-width: 100px;
+            object-fit: contain;
+        }
+
+        @media (min-width: 768px) {
+            .logo img {
+                height: 50px;
+                max-width: 130px;
+            }
+        }
+
+        /* Desktop Navigation */
+        .nav-links {
+            display: none;
+            list-style: none;
+            gap: 2rem;
+            margin: 0;
+            padding: 0;
+        }
+
+        @media (min-width: 768px) {
+            .nav-links {
+                display: flex;
+                align-items: center;
+            }
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #1f2937;
+            transition: color 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: #2563eb;
+        }
+
+        /* Mobile Toggle Button - Perfectly Positioned */
+        .menu-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            background: #f0f2f5;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+            border: none;
+        }
+
+        .menu-toggle i {
+            font-size: 1.3rem;
+            color: #2563eb;
+        }
+
+        .menu-toggle:active {
+            background: #e4e7eb;
+            transform: scale(0.95);
+        }
+
+        @media (min-width: 768px) {
+            .menu-toggle {
+                display: none;
+            }
+        }
+
+        /* Mobile Navigation - Side Drawer */
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 280px;
+            max-width: 85%;
+            height: 100vh;
+            background: white;
+            z-index: 1002;
+            transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: -5px 0 30px rgba(0, 0, 0, 0.15);
+            padding: 70px 24px 30px;
+            overflow-y: auto;
+        }
+
+        .mobile-nav.active {
+            right: 0;
+        }
+
+        .mobile-nav-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1001;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-nav-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mobile-nav-close {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            width: 38px;
+            height: 38px;
+            background: #f0f2f5;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: #4b5563;
+        }
+
+        .mobile-nav-close:active {
+            background: #e4e7eb;
+        }
+
+        .mobile-nav-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .mobile-nav-links li {
+            margin-bottom: 8px;
+        }
+
+        .mobile-nav-links a {
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #1f2937;
+            display: block;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f2f5;
+            transition: color 0.2s;
+        }
+
+        .mobile-nav-links a:active {
+            color: #2563eb;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding-top: 80px;
+            min-height: auto;
+        }
+
+        @media (min-width: 768px) {
+            .hero {
+                padding-top: 100px;
+                min-height: 85vh;
+            }
+        }
+
+        .hero-grid {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+
+        @media (min-width: 992px) {
+            .hero-grid {
+                flex-direction: row;
+                gap: 50px;
+            }
+        }
+
+        .hero-content {
+            flex: 1;
+            text-align: center;
+            width: 100%;
+        }
+
+        @media (min-width: 992px) {
+            .hero-content {
+                text-align: left;
+            }
+        }
+
+        .hero-content h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            line-height: 1.25;
+            margin-bottom: 15px;
+        }
+
+        @media (min-width: 480px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (min-width: 640px) {
+            .hero-content h1 {
+                font-size: 2.4rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+        }
+
+        .hero-gradient {
+            background: linear-gradient(to right, #0f172a, #2563eb);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .hero-content p {
+            font-size: 0.9rem;
+            color: #4b5563;
+            margin: 15px 0 22px;
+            line-height: 1.5;
+        }
+
+        @media (min-width: 768px) {
+            .hero-content p {
+                font-size: 1rem;
+                margin: 18px 0 25px;
+            }
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        @media (min-width: 992px) {
+            .hero-buttons {
+                justify-content: flex-start;
+            }
+        }
+
+        .hero-image {
+            flex: 1;
+            text-align: center;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            height: auto;
+            width: 240px;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @media (min-width: 640px) {
+            .hero-image img {
+                width: 280px;
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+        }
+
+        /* Section Headers */
+        .section-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        @media (min-width: 768px) {
+            .section-header {
+                margin-bottom: 45px;
+            }
+        }
+
+        .section-header h2 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        @media (min-width: 640px) {
+            .section-header h2 {
+                font-size: 1.9rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .section-header h2 {
+                font-size: 2.3rem;
+            }
+        }
+
+        .section-header p {
+            color: #4b5563;
+            font-size: 0.85rem;
+            max-width: 550px;
+            margin: 0 auto;
+            padding: 0 12px;
+        }
+
+        @media (min-width: 768px) {
+            .section-header p {
+                font-size: 0.95rem;
+            }
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 18px;
+        }
+
+        @media (min-width: 480px) {
+            .cards-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .cards-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 25px;
+            }
+        }
+
+        .service-card, .intern-card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(37, 99, 235, 0.08);
+        }
+
+        @media (min-width: 768px) {
+            .service-card, .intern-card {
+                padding: 24px;
+            }
+        }
+
+        .service-card:active, .intern-card:active {
+            transform: translateY(-3px);
+        }
+
+        .card-icon {
+            font-size: 1.8rem;
+            color: #2563eb;
+            margin-bottom: 12px;
+        }
+
+        .service-card h3, .intern-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .intern-badge {
+            display: inline-block;
+            background: #eef2ff;
+            color: #2563eb;
+            padding: 3px 10px;
+            border-radius: 40px;
+            font-size: 0.65rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .apply-btn {
+            margin-top: 15px;
+            background: #f3f4f6;
+            color: #1f2937;
+            border: none;
+            padding: 8px 0;
+            width: 100%;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.85rem;
+        }
+
+        .apply-btn:active {
+            background: #2563eb;
+            color: white;
+        }
+
+        /* Vision/Mission */
+        .vm-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        @media (min-width: 768px) {
+            .vm-grid {
+                flex-direction: row;
+                gap: 30px;
+            }
+        }
+
+        .vm-card {
+            flex: 1;
+            background: white;
+            border-radius: 24px;
+            padding: 28px 20px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.03);
+            border: 1px solid #eef2ff;
+        }
+
+        @media (min-width: 768px) {
+            .vm-card {
+                padding: 32px 24px;
+            }
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: white;
+            border-radius: 24px;
+            margin: 20px auto;
+        }
+
+        @media (min-width: 768px) {
+            .stats-section {
+                border-radius: 40px;
+                margin: 30px auto;
+            }
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            text-align: center;
+            padding: 35px 20px;
+        }
+
+        @media (min-width: 480px) {
+            .stats-grid {
+                gap: 25px;
+                padding: 40px 25px;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .stats-grid {
+                grid-template-columns: repeat(4, 1fr);
+                padding: 50px 30px;
+            }
+        }
+
+        .stat-item h3 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        @media (min-width: 640px) {
+            .stat-item h3 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .stat-item h3 {
+                font-size: 2.5rem;
+            }
+        }
+
+        .stat-number {
+            display: inline-block;
+            font-size: 1.6rem;
+            font-weight: 800;
+        }
+
+        @media (min-width: 640px) {
+            .stat-number {
+                font-size: 2rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .stat-number {
+                font-size: 2.5rem;
+            }
+        }
+
+        .stat-symbol {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-left: 2px;
+        }
+
+        .stat-item p {
+            color: #cbd5e1;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        @media (min-width: 640px) {
+            .stat-item p {
+                font-size: 0.8rem;
+            }
+        }
+
+        /* Contact */
+        .contact-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        @media (min-width: 768px) {
+            .contact-grid {
+                flex-direction: row;
+                gap: 40px;
+            }
+        }
+
+        .contact-info, .contact-form {
+            flex: 1;
+        }
+
+        .contact-form input, .contact-form select, .contact-form textarea {
+            width: 100%;
+            padding: 12px 16px;
+            margin: 8px 0;
+            border: 1px solid #e2e8f0;
+            border-radius: 30px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            background: white;
+        }
+
+        /* Footer */
+        footer {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 35px 0 20px;
+            margin-top: 20px;
+        }
+
+        @media (min-width: 768px) {
+            footer {
+                padding: 45px 0 25px;
+            }
+        }
+
+        .footer-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            text-align: center;
+        }
+
+        @media (min-width: 640px) {
+            .footer-grid {
+                flex-direction: row;
+                justify-content: space-between;
+                text-align: left;
+                gap: 30px;
+            }
+        }
+
+        .social-icons i {
+            font-size: 1.3rem;
+            margin-right: 14px;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            backdrop-filter: blur(5px);
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: white;
+            max-width: 420px;
+            width: 100%;
+            padding: 24px;
+            border-radius: 28px;
+            position: relative;
+            animation: fadeUp 0.3s ease;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 14px;
+            right: 18px;
+            font-size: 1.4rem;
+            cursor: pointer;
+            color: #6b7280;
+        }
+
+        .modal input {
+            width: 100%;
+            padding: 12px;
+            margin: 12px 0;
+            border: 1px solid #e2e8f0;
+            border-radius: 28px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="container nav-container">
+        <div class="logo">
+            <img src="logo.PNG" alt="Apexcify Technologies" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=&quot;font-size:1.3rem;font-weight:800;background:linear-gradient(120deg,#1e3a8a,#3b82f6);background-clip:text;-webkit-background-clip:text;color:transparent;&quot;>⚡ Apexcify</span>'">
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#vision">Vision</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#internships">Internships</a></li>
+            <li><a href="#contact">Apply</a></li>
+        </ul>
+        <div class="menu-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+        </div>
+    </div>
+</nav>
+
+<!-- Mobile Navigation Drawer -->
+<div class="mobile-nav-overlay" id="mobileOverlay"></div>
+<div class="mobile-nav" id="mobileNav">
+    <div class="mobile-nav-close" id="closeMobileNav">
+        <i class="fas fa-times"></i>
+    </div>
+    <ul class="mobile-nav-links">
+        <li><a href="#home"><i class="fas fa-home" style="margin-right: 12px;"></i> Home</a></li>
+        <li><a href="#vision"><i class="fas fa-eye" style="margin-right: 12px;"></i> Vision & Mission</a></li>
+        <li><a href="#services"><i class="fas fa-cog" style="margin-right: 12px;"></i> Services</a></li>
+        <li><a href="#internships"><i class="fas fa-briefcase" style="margin-right: 12px;"></i> Internships</a></li>
+        <li><a href="#contact"><i class="fas fa-paper-plane" style="margin-right: 12px;"></i> Apply Now</a></li>
+    </ul>
+</div>
+
+<main>
+    <!-- Hero -->
+    <section id="home" class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content" data-aos="fade-right">
+                <h1>Welcome to <span class="hero-gradient">Apexcify<br>Technologies</span><br>Empower Your Career</h1>
+                <p>Bridging the gap between academic knowledge and industry requirements. We provide internships & jobs for students and fresh graduates to gain practical experience and launch their tech careers.</p>
+                <div class="hero-buttons">
+                    <a href="#internships" class="btn-primary">Explore Internships <i class="fas fa-arrow-right"></i></a>
+                    <a href="#contact" class="btn-outline">Apply Now</a>
+                </div>
+            </div>
+            <div class="hero-image" data-aos="fade-left">
+                <img src="https://media.licdn.com/dms/image/v2/D4D0BAQFIFVIxr_EfTA/company-logo_200_200/B4DZhw5edGG8AI-/0/1754240783263?e=2147483647&v=beta&t=uQ2zVCfH8joZXHoNXvKkmO3duMaZgTtL4lOZRb8iJtY" alt="Apexcify Technologies">
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision & Mission -->
+    <section id="vision">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2>Our Vision & Mission</h2>
+                <p>Shaping future innovators with real-world experience</p>
+            </div>
+            <div class="vm-grid">
+                <div class="vm-card" data-aos="fade-right">
+                    <i class="fas fa-eye" style="font-size: 2rem; color: #2563eb; margin-bottom: 16px; display: inline-block;"></i>
+                    <h3>Our Vision</h3>
+                    <p style="color: #4b5563; margin-top: 12px;">To become a leading provider of internships and job opportunities in the tech industry, creating a community of talented individuals passionate about innovation and excellence.</p>
+                </div>
+                <div class="vm-card" data-aos="fade-left">
+                    <i class="fas fa-bullseye" style="font-size: 2rem; color: #2563eb; margin-bottom: 16px; display: inline-block;"></i>
+                    <h3>Our Mission</h3>
+                    <p style="color: #4b5563; margin-top: 12px;">Provide high-quality internships & jobs that equip individuals with skills and experience. We offer mentorship, foster teamwork, and recognize outstanding performance.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" style="background: #f8fafc;">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2>What We Offer</h2>
+                <p>IT services, skill development, and career launchpad</p>
+            </div>
+            <div class="cards-grid">
+                <div class="service-card" data-aos="zoom-in">
+                    <div class="card-icon"><i class="fas fa-chalkboard-user"></i></div>
+                    <h3>IT Services & Consulting</h3>
+                    <p>Expert IT consulting to help businesses achieve technology goals with modern solutions.</p>
+                </div>
+                <div class="service-card" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="card-icon"><i class="fas fa-laptop-code"></i></div>
+                    <h3>Internship Program</h3>
+                    <p>Hands-on experience in software dev, data science, marketing — real projects with mentorship.</p>
+                </div>
+                <div class="service-card" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="card-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>Skills Development</h3>
+                    <p>Polish your skills in programming, lead generation, AI, and modern frameworks.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Internships -->
+    <section id="internships">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2>Internship Opportunities</h2>
+                <p>For students & fresh graduates — gain hands-on industry experience</p>
+            </div>
+            <div class="cards-grid">
+                <div class="intern-card" data-aos="flip-left"><span class="intern-badge"><i class="fas fa-code"></i> In-demand</span><h3>Frontend Development</h3><p>Build responsive UIs with React, Vue, and modern web technologies.</p><button class="apply-btn" onclick="openApplyModal('Frontend Development Intern')">Apply Now →</button></div>
+                <div class="intern-card" data-aos="flip-left" data-aos-delay="100"><span class="intern-badge"><i class="fas fa-database"></i> Backend</span><h3>Backend Development</h3><p>APIs, databases, Node.js/Python — robust server-side applications.</p><button class="apply-btn" onclick="openApplyModal('Backend Development Intern')">Apply Now →</button></div>
+                <div class="intern-card" data-aos="flip-left" data-aos-delay="200"><span class="intern-badge"><i class="fas fa-mobile-alt"></i> Mobile</span><h3>App Development</h3><p>Android/iOS with Flutter or Kotlin — amazing mobile experiences.</p><button class="apply-btn" onclick="openApplyModal('App Development Intern')">Apply Now →</button></div>
+                <div class="intern-card" data-aos="flip-left"><span class="intern-badge"><i class="fas fa-brain"></i> AI/ML</span><h3>Artificial Intelligence</h3><p>Machine learning models, data analysis, and AI-driven solutions.</p><button class="apply-btn" onclick="openApplyModal('AI Internship')">Apply Now →</button></div>
+                <div class="intern-card" data-aos="flip-left" data-aos-delay="100"><span class="intern-badge"><i class="fas fa-chart-pie"></i> Analytics</span><h3>Data Science</h3><p>Uncover insights, clean data, and build dashboards using Python, SQL.</p><button class="apply-btn" onclick="openApplyModal('Data Science Intern')">Apply Now →</button></div>
+                <div class="intern-card" data-aos="flip-left" data-aos-delay="200"><span class="intern-badge"><i class="fas fa-chart-simple"></i> Marketing</span><h3>Digital Marketing</h3><p>SEO, content strategy, social media campaigns — growth hacking experience.</p><button class="apply-btn" onclick="openApplyModal('Digital Marketing Intern')">Apply Now →</button></div>
+                <div class="intern-card" data-aos="flip-left"><span class="intern-badge"><i class="fas fa-palette"></i> Design</span><h3>Graphic Designing</h3><p>Adobe Creative Suite, UI/UX, branding — build an impressive portfolio.</p><button class="apply-btn" onclick="openApplyModal('Graphic Design Intern')">Apply Now →</button></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section with Animated Counters -->
+    <div class="container stats-section" data-aos="zoom-in-up" id="statsSection">
+        <div class="stats-grid">
+            <div class="stat-item"><h3><span class="stat-number" id="counter1" data-target="287">0</span><span class="stat-symbol">+</span></h3><p>Interns Trained</p></div>
+            <div class="stat-item"><h3><span class="stat-number" id="counter2" data-target="48">0</span><span class="stat-symbol">+</span></h3><p>Live Projects</p></div>
+            <div class="stat-item"><h3><span class="stat-number" id="counter3" data-target="96">0</span><span class="stat-symbol">%</span></h3><p>Placement Assistance</p></div>
+            <div class="stat-item"><h3><span class="stat-number" id="counter4" data-target="15">0</span><span class="stat-symbol">+</span></h3><p>Industry Partners</p></div>
+        </div>
+    </div>
+
+    <!-- Contact -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2>Apply for Internship / Job</h2>
+                <p>Submit your resume and details — we'll get back to you within 5 days</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info" data-aos="fade-right">
+                    <h3><i class="fas fa-envelope"></i> Get in touch</h3>
+                    <p style="margin: 18px 0;">📧 careers@apexcifytech.com</p>
+                    <p>📍 Innovation Hub, Silicon Valley & Remote Worldwide</p>
+                    <div class="social-icons" style="margin-top: 25px;">
+                        <i class="fab fa-linkedin"></i>
+                        <i class="fab fa-twitter"></i>
+                        <i class="fab fa-github"></i>
+                    </div>
+                </div>
+                <div class="contact-form" data-aos="fade-left">
+                    <form id="applicationForm">
+                        <input type="text" placeholder="Full Name" required>
+                        <input type="email" placeholder="Email Address" required>
+                        <input type="text" placeholder="Portfolio / LinkedIn (optional)">
+                        <select required>
+                            <option value="">Select Internship Role</option>
+                            <option>Frontend Development</option>
+                            <option>Backend Development</option>
+                            <option>App Development</option>
+                            <option>Artificial Intelligence</option>
+                            <option>Data Science</option>
+                            <option>Digital Marketing</option>
+                            <option>Graphic Designing</option>
+                        </select>
+                        <textarea rows="3" placeholder="Why do you want to join Apexcify? (optional)"></textarea>
+                        <button type="submit" class="btn-primary" style="width:100%">Submit Application <i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Apexcify Technologies</h4>
+                <p>Empowering careers with real-world experience & innovation.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <p><a href="#home" style="color:#cbd5e1;">Home</a><br><a href="#internships" style="color:#cbd5e1;">Internships</a><br><a href="#contact" style="color:#cbd5e1;">Apply</a></p>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <p>© 2025 Apexcify Technologies<br>All rights reserved.</p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- Modal -->
+<div id="applyModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeModal()">&times;</span>
+        <h3>Quick Apply</h3>
+        <p id="modalRoleDisplay" style="margin: 5px 0 15px; color:#2563eb;"></p>
+        <input type="text" id="modalName" placeholder="Full Name" required>
+        <input type="email" id="modalEmail" placeholder="Email">
+        <button onclick="submitModalApplication()" class="btn-primary" style="width:100%">Send Application</button>
+    </div>
+</div>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({ duration: 600, once: true, offset: 60 });
+    
+    // Mobile Navigation
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileNav = document.getElementById('mobileNav');
+    const mobileOverlay = document.getElementById('mobileOverlay');
+    const closeMobileNav = document.getElementById('closeMobileNav');
+    
+    function openMobileMenu() {
+        mobileNav.classList.add('active');
+        mobileOverlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+    
+    function closeMobileMenu() {
+        mobileNav.classList.remove('active');
+        mobileOverlay.classList.remove('active');
+        document.body.style.overflow = 'auto';
+    }
+    
+    if (menuToggle) menuToggle.addEventListener('click', openMobileMenu);
+    if (closeMobileNav) closeMobileNav.addEventListener('click', closeMobileMenu);
+    if (mobileOverlay) mobileOverlay.addEventListener('click', closeMobileMenu);
+    
+    // Close mobile menu on link click
+    document.querySelectorAll('.mobile-nav-links a').forEach(link => {
+        link.addEventListener('click', function(e) {
+            closeMobileMenu();
+            const targetId = this.getAttribute('href');
+            if (targetId && targetId !== '#') {
+                const target = document.querySelector(targetId);
+                if (target) setTimeout(() => target.scrollIntoView({ behavior: 'smooth' }), 100);
+            }
+        });
+    });
+    
+    // Modal Functions
+    let currentRole = '';
+    function openApplyModal(role) {
+        currentRole = role;
+        document.getElementById('modalRoleDisplay').innerText = `Role: ${role}`;
+        document.getElementById('applyModal').style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+        document.getElementById('applyModal').style.display = 'none';
+        document.body.style.overflow = 'auto';
+    }
+    function submitModalApplication() {
+        const name = document.getElementById('modalName').value;
+        const email = document.getElementById('modalEmail').value;
+        if(name && email && currentRole) {
+            alert(`✅ Application received for ${currentRole}!\nWe'll contact ${name} at ${email} within 3-5 days.`);
+            closeModal();
+            document.getElementById('modalName').value = '';
+            document.getElementById('modalEmail').value = '';
+        } else {
+            alert("Please fill name and email.");
+        }
+    }
+    
+    // Form Submission
+    document.getElementById('applicationForm')?.addEventListener('submit', function(e) {
+        e.preventDefault();
+        alert('🎉 Your application has been submitted! Our HR team will reach out soon.');
+        this.reset();
+    });
+    
+    // Close modal on outside click
+    window.onclick = function(e) { 
+        if(e.target === document.getElementById('applyModal')) closeModal(); 
+    }
+    
+    // Smooth scroll for all anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const href = this.getAttribute('href');
+            if (href && href !== '#') {
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if(target) target.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    });
+    
+    // Animated Counters
+    function startCounters() {
+        const counters = document.querySelectorAll('.stat-number');
+        counters.forEach(counter => {
+            const target = parseInt(counter.getAttribute('data-target'));
+            if (isNaN(target)) return;
+            let current = 0;
+            const duration = 1400;
+            const increment = target / (duration / 16);
+            const updateCounter = () => {
+                current += increment;
+                if (current < target) {
+                    counter.innerText = Math.floor(current);
+                    requestAnimationFrame(updateCounter);
+                } else {
+                    counter.innerText = target;
+                }
+            };
+            updateCounter();
+        });
+    }
+    
+    const statsSection = document.getElementById('statsSection');
+    let countersStarted = false;
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting && !countersStarted) {
+                countersStarted = true;
+                startCounters();
+                observer.unobserve(statsSection);
+            }
+        });
+    }, { threshold: 0.2 });
+    if (statsSection) observer.observe(statsSection);
+</script>
+</body>
+</html>
